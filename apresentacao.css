@@ -219,6 +219,149 @@ p { color: #334155; font-size: 20px; line-height: 1.4; margin-bottom: 12px; }
 @keyframes pulse-alert { 0% { r: 5; } 100% { r: 8; fill: #fca5a5;} }
 
 
+/* SVG CHART STYLING - Específico Módulo 6 */
+.chart-svg { width: 100%; height: 280px; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.03); }
+.scatter-point { fill: #2563eb; stroke: #1d4ed8; stroke-width: 2; transition: all 0.4s ease; }
+.scatter-point:hover { fill: #f59e0b; r: 7; cursor: pointer; }
+.outlier-point { fill: #ef4444; stroke: #991b1b; stroke-width: 2; animation: pulse-outlier 1.2s infinite alternate; }
+.trend-line { stroke: #2563eb; stroke-width: 3; stroke-dasharray: none; transition: all 0.5s ease; }
+.trend-line-outlier { stroke: #ef4444; stroke-width: 3; stroke-dasharray: 6,4; transition: all 0.5s ease; }
+.confidence-band { fill: rgba(37, 99, 235, 0.12); stroke: none; }
+.axis-line { stroke: #64748b; stroke-width: 2; }
+.grid-line { stroke: #f1f5f9; stroke-width: 1; }
+.axis-text { font-size: 11px; fill: #64748b; font-weight: 600; }
+
+@keyframes pulse-outlier { 0% { r: 6; } 100% { r: 9; fill: #f87171; } }
+
+
+/* ================= GRÁFICOS DO MÓDULO 10 (FLUXOGRAMA) ================= */
+.flow-svg { width: 100%; height: 320px; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.03); }
+.flow-shape { fill: #eff6ff; stroke: #2563eb; stroke-width: 2.5; transition: all 0.3s ease; cursor: pointer; }
+.flow-shape:hover { fill: #2563eb; stroke: #1e40af; transform: translateY(-2px); filter: drop-shadow(0 4px 6px rgba(37,99,235,0.3)); }
+
+/* Símbolos Específicos */
+.flow-start-end { fill: #dcfce7; stroke: #10b981; }
+.flow-start-end:hover { fill: #10b981; stroke: #047857; }
+.flow-decision { fill: #fef3c7; stroke: #f59e0b; }
+.flow-decision:hover { fill: #f59e0b; stroke: #b45309; }
+
+.flow-text { font-size: 13px; font-weight: bold; fill: #1e293b; text-anchor: middle; pointer-events: none; transition: fill 0.3s; }
+.flow-label { font-size: 11px; fill: #ef4444; font-weight: bold; background: white; }
+.flow-label.yes { fill: #10b981; }
+
+.flow-line { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); transition: stroke 0.3s ease; }
+g:hover .flow-line { stroke: #2563eb; }
+g:hover .flow-text { fill: #ffffff; }
+
+/* Legenda Símbolos Slide 2 */
+.symbol-box { display: flex; align-items: center; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; }
+.symbol-icon { width: 60px; height: 40px; margin-right: 15px; display: flex; justify-content: center; align-items: center; }
+/* ================= CORES EXTRAS PARA OS SÍMBOLOS DO FLUXOGRAMA (MÓDULO 10) ================= */
+.text-teal { color: #0d9488; }
+.text-red { color: #dc2626; }
+.text-purple-light { color: #9333ea; }
+.text-pink { color: #be185d; }
+
+.symbol-title { font-size: 18px; margin: 0; }
+
+
+/* ================= CLASSES DE SUPORTE AO SVG DO MÓDULO 6 ================= */
+.scatter-point {
+    fill: #2563eb !important;
+    stroke: #ffffff !important;
+    stroke-width: 2px !important;
+}
+
+.outlier-point {
+    fill: #ef4444 !important;
+    stroke: #991b1b !important;
+    stroke-width: 2.5px !important;
+}
+
+.trend-line {
+    stroke: #2563eb !important;
+    stroke-width: 3px !important;
+}
+
+.trend-line-outlier {
+    stroke: #ef4444 !important;
+    stroke-width: 3px !important;
+    stroke-dasharray: 4,4;
+}
+
+.confidence-band {
+    fill: rgba(37, 99, 235, 0.15) !important;
+    stroke: none !important;
+}
+
+.grid-line {
+    stroke: #e2e8f0 !important;
+    stroke-width: 1px !important;
+    stroke-dasharray: 3,3;
+}
+
+.axis-line {
+    stroke: #64748b !important;
+    stroke-width: 2px !important;
+}
+
+.axis-text {
+    font-size: 11px;
+    fill: #64748b;
+}
+
+
+/* ================= CLASSES DE SUPORTE AO SVG DO MÓDULO 8 ================= */
+/* Transição e cursor nos grupos de espinhas */
+.espinha {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Animação na linha ao passar o mouse */
+.espinha:hover line {
+    stroke: #1d4ed8;
+    stroke-width: 4.5;
+}
+
+/* Animação e destaque no retângulo (caixa do M) */
+.espinha:hover rect {
+    fill: #2563eb;
+    stroke: #1e40af;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+    filter: drop-shadow(0px 4px 6px rgba(37, 99, 235, 0.3));
+}
+
+/* Mudança na cor do texto ao passar o mouse */
+.espinha:hover text {
+    fill: #ffffff;
+}
+
+/* Opcional: Animação suave para a cabeça (efeito do problema) */
+.cabeca-efeito {
+    transition: transform 0.3s ease;
+}
+.cabeca-efeito:hover {
+    transform: scale(1.03);
+    transform-origin: center;
+}
+
+
+
+/* Toast Popup */
+#toast {
+    position: fixed; bottom: 105px; right: 30px;
+    background: #10b981; color: white; padding: 12px 24px;
+    border-radius: 8px; font-weight: bold; font-size: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3); opacity: 0;
+    pointer-events: none; transition: opacity 0.3s ease; z-index: 100;
+}
+#toast.show { opacity: 1; }
+
+
+
+
 /* ================= RODAPÉ ================= */
 .footer {
     height: 100px; background: #ffffff; border-top: 2px solid #cbd5e1;
@@ -337,6 +480,12 @@ p { color: #334155; font-size: 20px; line-height: 1.4; margin-bottom: 12px; }
     .sampling-grid, .quali-area { 
         height: auto !important; 
         min-height: 250px; 
+    }
+
+        /* RESPONSIVIDADE - Exclusiva do Módulo 6 */
+    @media (max-width: 900px) {
+        .chart-svg { height: 230px; }
+        .vba-code { font-size: 12px; }
     }
 }
 
